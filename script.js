@@ -1,6 +1,6 @@
 let tasks = []
 
-document.getElementById('addTask').addEventListener('click', function() {
+document.getElementById('addTaskBtn').addEventListener('click', function() {
 
     let taskInput = document.getElementById('taskInput').value
 
@@ -13,17 +13,18 @@ document.getElementById('addTask').addEventListener('click', function() {
 
 
 function displayTasks(){
+
     let taskList =  document.getElementById('taskList')
 
-    taskListList.innerHTML = ''
+    taskList.innerHTML = ''
 
-    taskList.forEach((task,index) => {
+    tasks.forEach((task,index) => {
         let li = document.createElement('li')
 
 
         li.classList.add('list-group-item', 'd-flex', 'justify-content-between', 'align-items-center')
 
-        li.innerHTML = `${task} <button class="btn btn-danger btn-sm" onclick="deleteTask(${index})">Delete</button>`
+        li.innerHTML = `${task} <button class="btn btn-danger btn-sm" onclick="removeTask(${index})"></button>`
 
 
         taskList.appendChild(li)
