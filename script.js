@@ -1,150 +1,72 @@
-let tasks = []
+let tasks = [];
 
-document.getElementById('addTaskBtn').addEventListener('click', function() {
+document.getElementById("addTaskBtn").addEventListener("click", function () {
+  let taskInput = document.getElementById("taskInput").value;
 
-    let taskInput = document.getElementById('taskInput').value
+  if (taskInput) {
+    tasks.push(taskInput).value = "";
 
-    if (taskInput){
-        tasks.push(taskInput).value = ''
+    displayTasks();
+  }
+});
 
-        displayTasks()
-    }
-})
+function displayTasks() {
+  let taskList = document.getElementById("taskList");
 
+  taskList.innerHTML = "";
 
+  tasks.forEach((task, index) => {
+    let li = document.createElement("li");
 
+    li.classList.add(
+      "list-group-item",
+      "d-flex",
+      "justify-content-between",
+      "align-items-center",
+    );
 
+    li.innerHTML = `${task} <button class="btn btn-danger btn-sm" onclick="removeTask(${index})"></button>`;
 
+    taskList.appendChild(li);
+  });
+}
 
+function removeTask(index) {
+  tasks.splice(index, 1);
+  displayTasks();
+}
 
+document.getElementById("clearTaskBtn").addEventListener("click", function () {
+  tasks = [];
+  displayTasks();
+});
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-let playerScore = 0;
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    console.log("Enter key was pressed");
+  }
+});
 
 const choices = [];
 
-function getComputerChoice() {
-  return Math.floor(Math.random() * 3);
-}
+let input = document.getElementById("taskInput");
+let addBtn = document.getElementById("addTaskBtn");
+let list = document.getElementById("taskList");
 
-function playRound(playerChoice) {
- 
-
-
-
-
-
-
-  document.getElementById("player-score").textContent = playerScore;
- 
-
- 
-  document.getElementById("result").textContent = resultText;
-
- 
-  if (playerScore === 3) {
-    document.getElementById("result").textContent = "🎉 Player Wins the Game!";
+function addTask() {
+  if (input.value !== "") {
+    tasks.push(input.value);
+    input.value = "";
+    input.focus();
+    displayTasks();
   }
-  
 }
 
-function resetGame() {
-  playerScore = 0;
- 
+// addBtn.onclick = addTask
 
-  document.getElementById("player-score").textContent = 0;
- 
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-function displayTasks(){
-
-    let taskList =  document.getElementById('taskList')
-
-    taskList.innerHTML = ''
-
-    tasks.forEach((task,index) => {
-        let li = document.createElement('li')
-
-
-        li.classList.add('list-group-item', 'd-flex', 'justify-content-between', 'align-items-center')
-
-        li.innerHTML = `${task} <button class="btn btn-danger btn-sm" onclick="removeTask(${index})"></button>`
-
-
-        taskList.appendChild(li)
-    })
-}
-
-
-
-function removeTask(index){
-    tasks.splice(index, 1)
-    displayTasks()
-}
-
-
-document.getElementById('clearTaskBtn').addEventListener('click', function() { 
-    tasks = []
-    displayTasks()
-})
+input.onkeydown = function (event) {
+  if (event.key === "Enter") {
+    addTask();
+  }
+};
 
