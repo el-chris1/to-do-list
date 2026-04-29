@@ -70,3 +70,37 @@ input.onkeydown = function (event) {
   }
 };
 
+function displayTasks() {
+  let taskList = document.getElementById("taskList");
+  let taskCounter = document.getElementById("taskCounter");
+
+  taskList.innerHTML = "";
+  taskCounter.innerText = "Tasks: " + tasks.length;
+
+  for (let i = 0; i < tasks.length; i++) {
+    let li = document.createElement("li");
+
+    li.className = "list-group-item d-flex justify-content-between align-items-center";
+
+    li.innerHTML =
+      '<div>' +
+      '<input type="checkbox" onclick="toggleTask(this)"> ' +
+      '<span>' + tasks[i] + '</span>' +
+      '</div>' +
+      '<button class="btn btn-danger btn-sm" onclick="removeTask(' + i + ')">Delete</button>';
+
+    taskList.appendChild(li);
+  }
+}
+
+function toggleTask(box) {
+  let text = box.nextElementSibling;
+
+  if (box.checked) {
+    text.style.textDecoration = "line-through";
+    text.style.color = "gray";
+  } else {
+    text.style.textDecoration = "none";
+    text.style.color = "black";
+  }
+}
